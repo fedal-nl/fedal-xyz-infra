@@ -1,0 +1,36 @@
+grafana:
+  enabled: true
+
+  grafana.ini:
+    server:
+      root_url: https://k8s.fedal.xyz/
+      domain: k8s.fedal.xyz
+
+    auth.anonymous:
+      enabled: false
+
+    users:
+      allow_sign_up: false
+
+  persistence:
+    enabled: true
+    storageClassName: local-path
+    size: 2Gi
+
+prometheus:
+  prometheusSpec:
+    retention: 7d
+    retentionSize: 4GB
+
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: local-path
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 5Gi
+
+alertmanager:
+  enabled: false
