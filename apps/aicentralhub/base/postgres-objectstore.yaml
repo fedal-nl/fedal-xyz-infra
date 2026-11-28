@@ -1,0 +1,25 @@
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: aicentralhub-r2
+  namespace: aicentralhub
+spec:
+  configuration:
+    destinationPath: s3://aicentralhub-db-backup/aicentralhub/
+    endpointURL: https://23d4bb9b838f5d134c1dd45db29adecb.r2.cloudflarestorage.com
+
+    s3Credentials:
+      accessKeyId:
+        name: cloudflare-r2-credentials
+        key: ACCESS_KEY_ID
+      secretAccessKey:
+        name: cloudflare-r2-credentials
+        key: ACCESS_SECRET_KEY
+
+    wal:
+      compression: gzip
+
+    data:
+      compression: gzip
+
+  retentionPolicy: 7d
