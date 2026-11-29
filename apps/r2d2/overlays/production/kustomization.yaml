@@ -28,4 +28,4 @@ patches:
         value: 10.43.179.41
 images:
   - name: ghcr.io/fedal-nl/fedal-r2d2
-    newTag: latest
+    newTag: v1.3.4
