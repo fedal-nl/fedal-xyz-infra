@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: ghcr.io/fedal-nl/fedal-r2d2:latest
+          image: ghcr.io/fedal-nl/fedal-r2d2:v1.3.4
           imagePullPolicy: Always
           ports:
             - name: http
