@@ -49,3 +49,14 @@ deploy-r2d2:
 
 status-r2d2:
 	$(KUBECTL) get pods,deployments,services -n r2d2
+
+deploy-monitoring:
+	$(KUBECTL) apply --server-side -k infrastructure/monitoring/
+	helm upgrade --install monitoring \
+		prometheus-community/kube-prometheus-stack \
+		--namespace monitoring \
+		--create-namespace \
+		--version 94.2.0 \
+		-f infrastructure/monitoring/values.yaml \
+		--wait \
+		--timeout 10m
