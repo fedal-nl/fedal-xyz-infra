@@ -31,3 +31,7 @@ spec:
       isWALArchiver: true
       parameters:
         barmanObjectName: aicentralhub-r2
+
+  monitoring:
+    enablePodMonitor: true
+    disableDefaultQueries: false

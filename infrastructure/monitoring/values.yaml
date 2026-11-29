@@ -21,6 +21,8 @@ prometheus:
   prometheusSpec:
     retention: 7d
     retentionSize: 4GB
+    podMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelector: {} # this will select all PodMonitors in the cluster
 
     storageSpec:
       volumeClaimTemplate:
