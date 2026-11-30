@@ -18,5 +18,12 @@ configMapGenerator:
       labels:
         grafana_dashboard: "1"
 
+  - name: grafana-aicentralhub-dashboard
+    files:
+      - dashboards/aicentralhub-django.json
+    options:
+      labels:
+        grafana_dashboard: "1"
+
 generatorOptions:
   disableNameSuffixHash: true
