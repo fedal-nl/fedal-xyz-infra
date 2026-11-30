@@ -11,5 +11,12 @@ configMapGenerator:
       labels:
         grafana_dashboard: "1"
 
+  - name: grafana-r2d2-dashboard
+    files:
+      - dashboards/r2d2-fastapi.json
+    options:
+      labels:
+        grafana_dashboard: "1"
+
 generatorOptions:
   disableNameSuffixHash: true
