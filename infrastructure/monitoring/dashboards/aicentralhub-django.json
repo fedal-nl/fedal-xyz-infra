@@ -53,10 +53,7 @@
         "x": 0,
         "y": 0
       },
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
+      "datasource": null,
       "targets": [
         {
           "refId": "A",
@@ -91,10 +88,7 @@
         "x": 12,
         "y": 0
       },
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
+      "datasource": null,
       "targets": [
         {
           "refId": "A",
@@ -129,10 +123,7 @@
         "x": 0,
         "y": 9
       },
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
+      "datasource": null,
       "targets": [
         {
           "refId": "A",
@@ -168,10 +159,7 @@
         "x": 12,
         "y": 9
       },
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
+      "datasource": null,
       "targets": [
         {
           "refId": "A",
@@ -212,10 +200,7 @@
         "x": 0,
         "y": 18
       },
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
+      "datasource": null,
       "targets": [
         {
           "refId": "A",
@@ -250,10 +235,7 @@
         "x": 12,
         "y": 18
       },
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
+      "datasource": null,
       "targets": [
         {
           "refId": "A",
@@ -288,10 +270,7 @@
         "x": 0,
         "y": 27
       },
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
+      "datasource": null,
       "targets": [
         {
           "refId": "A",
@@ -326,10 +305,7 @@
         "x": 12,
         "y": 27
       },
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
+      "datasource": null,
       "targets": [
         {
           "refId": "A",
@@ -364,10 +340,7 @@
         "x": 0,
         "y": 36
       },
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
+      "datasource": null,
       "targets": [
         {
           "refId": "A",
@@ -402,10 +375,7 @@
         "x": 12,
         "y": 36
       },
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
+      "datasource": null,
       "targets": [
         {
           "refId": "A",
@@ -440,10 +410,7 @@
         "x": 0,
         "y": 45
       },
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
+      "datasource": null,
       "targets": [
         {
           "refId": "A",
@@ -478,10 +445,7 @@
         "x": 12,
         "y": 45
       },
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
+      "datasource": null,
       "targets": [
         {
           "refId": "A",
