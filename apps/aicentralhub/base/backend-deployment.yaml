@@ -61,6 +61,8 @@ spec:
             - "2"
             - --timeout
             - "30"
+            - --config
+            - gunicorn.config.py
 
           ports:
             - containerPort: 8000
