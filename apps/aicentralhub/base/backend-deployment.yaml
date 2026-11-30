@@ -48,21 +48,16 @@ spec:
           image: ghcr.io/fedal-nl/aicentralhub-backend:v0.2.7
           imagePullPolicy: IfNotPresent
           command:
-            - uv
-            - run
-            - --no-sync
-            - gunicorn
-            - aicentralhub.wsgi:application
-            - --bind
-            - 0.0.0.0:8000
-            - --workers
-            - "3"
-            - --threads
-            - "2"
-            - --timeout
-            - "30"
-            - --config
-            - gunicorn.conf.py
+              - /bin/sh
+              - -c
+              - |
+                rm -f /tmp/prometheus-multiproc/*.db
+                exec uv run --no-sync gunicorn aicentralhub.wsgi:application \
+                  --bind 0.0.0.0:8000 \
+                  --workers 3 \
+                  --threads 2 \
+                  --timeout 30 \
+                  --config gunicorn.conf.py
 
           ports:
             - containerPort: 8000
@@ -80,12 +75,17 @@ spec:
               value: redis://redis:6379/0
             - name: CELERY_RESULT_BACKEND
               value: redis://redis:6379/0
+            - name: PROMETHEUS_MULTIPROC_DIR
+              value: /tmp/prometheus-multiproc
+
 
           volumeMounts:
             - name: staticfiles
               mountPath: /app/staticfiles
             - name: uploads
               mountPath: /app/import_uploads
+            - name: prometheus-metrics
+              mountPath: /tmp/prometheus-multiproc  
 
           readinessProbe:
             httpGet:
@@ -117,6 +117,7 @@ spec:
 
           securityContext:
             allowPrivilegeEscalation: false
+            fsGroup: 10001
             capabilities:
               drop:
                 - ALL
@@ -127,3 +128,5 @@ spec:
         - name: uploads
           persistentVolumeClaim:
             claimName: aicentralhub-uploads
+        - name: prometheus-metrics
+          emptyDir: {}      
