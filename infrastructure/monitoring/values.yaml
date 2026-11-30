@@ -12,6 +12,15 @@ grafana:
     users:
       allow_sign_up: false
 
+    sidecar:
+      dashboards:
+        enabled: true
+        label: grafana_dashboard
+        labelValue: "1"
+        searchNamespace: monitoring
+        provider:
+          foldersFromFilesStructure: false
+
   persistence:
     enabled: true
     storageClassName: local-path
