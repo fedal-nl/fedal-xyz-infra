@@ -5,6 +5,7 @@ metadata:
   namespace: aicentralhub
   labels:
     release: monitoring
+    app: aicentralhub-backend
 spec:
   selector:
     matchLabels:

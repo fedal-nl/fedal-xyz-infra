@@ -10,3 +10,4 @@ resources:
   - celery-beat-deployment.yaml
   - postgres-objectstore.yaml
   - postgres-scheduled-backup.yaml
+  - backend-servicemonitor.yaml
