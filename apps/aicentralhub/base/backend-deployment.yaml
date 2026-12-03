@@ -39,6 +39,10 @@ spec:
               value: redis://redis:6379/0
             - name: CELERY_RESULT_BACKEND
               value: redis://redis:6379/0
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
           volumeMounts:
             - name: staticfiles
               mountPath: /app/staticfiles
@@ -51,6 +55,7 @@ spec:
               - /bin/sh
               - -c
               - |
+                export ALLOWED_HOSTS="${ALLOWED_HOSTS:-backend,localhost,127.0.0.1},${POD_IP}"
                 rm -f /tmp/prometheus-multiproc/*.db
                 exec uv run --no-sync gunicorn aicentralhub.wsgi:application \
                   --bind 0.0.0.0:8000 \
@@ -77,6 +82,10 @@ spec:
               value: redis://redis:6379/0
             - name: PROMETHEUS_MULTIPROC_DIR
               value: /tmp/prometheus-multiproc
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
 
 
           volumeMounts:
