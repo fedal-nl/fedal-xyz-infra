@@ -24,7 +24,7 @@ spec:
 
       containers:
         - name: celery
-          image: ghcr.io/fedal-nl/aicentralhub-backend:v0.2.5
+          image: ghcr.io/fedal-nl/aicentralhub-backend
           imagePullPolicy: IfNotPresent
 
           command:

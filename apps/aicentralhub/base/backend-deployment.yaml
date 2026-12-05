@@ -24,7 +24,7 @@ spec:
 
       initContainers:
         - name: collectstatic
-          image: ghcr.io/fedal-nl/aicentralhub-backend:v0.2.7
+          image: ghcr.io/fedal-nl/aicentralhub-backend
           command:
             - sh
             - -c
@@ -49,7 +49,7 @@ spec:
 
       containers:
         - name: backend
-          image: ghcr.io/fedal-nl/aicentralhub-backend:v0.2.7
+          image: ghcr.io/fedal-nl/aicentralhub-backend
           imagePullPolicy: IfNotPresent
           command:
               - /bin/sh
@@ -137,4 +137,4 @@ spec:
           persistentVolumeClaim:
             claimName: aicentralhub-uploads
         - name: prometheus-metrics
-          emptyDir: {}      
+          emptyDir: {}

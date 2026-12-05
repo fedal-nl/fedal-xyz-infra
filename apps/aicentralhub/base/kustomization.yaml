@@ -11,3 +11,7 @@ resources:
   - postgres-objectstore.yaml
   - postgres-scheduled-backup.yaml
   - backend-servicemonitor.yaml
+
+images:
+  - name: ghcr.io/fedal-nl/aicentralhub-backend
+    newTag: v0.2.8
