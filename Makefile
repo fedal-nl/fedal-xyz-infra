@@ -6,7 +6,7 @@ R2D2_PATH := apps/r2d2/overlays/production
 
 .DEFAULT_GOAL := help
 
-.PHONY: help validate-infra diff-infra deploy-infra status top deploy-aicentralhub status-aicentralhub validate-r2d2 diff-r2d2 deploy-r2d2 status-r2d2 deploy-monitoring
+.PHONY: help validate-infra diff-infra deploy-infra status top deploy-aicentralhub status-aicentralhub backup-status-aicentralhub validate-r2d2 diff-r2d2 deploy-r2d2 status-r2d2 deploy-monitoring
 
 help:
 	@printf '%s\n' \
@@ -20,6 +20,7 @@ help:
 		'Applications:' \
 		'  deploy-aicentralhub  Apply AI Central Hub and wait for its deployments.' \
 		'  status-aicentralhub  List AI Central Hub pods, deployments, and services.' \
+		'  backup-status-aicentralhub Show CloudNativePG scheduled and completed backups.' \
 		'  deploy-r2d2          Apply R2D2 and wait for its deployment.' \
 		'  status-r2d2          List R2D2 pods, deployments, and services.' \
 		'' \
@@ -55,6 +56,14 @@ deploy-aicentralhub:
 
 status-aicentralhub:
 	$(KUBECTL) get pods,deployments,services -n aicentralhub
+
+backup-status-aicentralhub:
+	@echo "Scheduled backups:"
+	$(KUBECTL) get scheduledbackups.postgresql.cnpg.io -n aicentralhub
+	@echo "\nBackup jobs:"
+	$(KUBECTL) get backups.postgresql.cnpg.io -n aicentralhub
+	@echo "\nPostgreSQL cluster:"
+	$(KUBECTL) get clusters.postgresql.cnpg.io aicentralhub-postgres -n aicentralhub
 
 validate-r2d2:
 	$(KUBECTL) kustomize $(R2D2_PATH)
