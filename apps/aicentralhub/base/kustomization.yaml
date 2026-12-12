@@ -14,4 +14,4 @@ resources:
 
 images:
   - name: ghcr.io/fedal-nl/aicentralhub-backend
-    newTag: v0.2.8
+    newTag: v0.2.9
